@@ -1,0 +1,67 @@
+@import url('https://googleapis.com');
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Public Sans', sans-serif;
+    letter-spacing: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 1.5em; 
+}
+
+.form-container  {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: left;  
+    max-width: 350px;
+    width: 100%;
+}
+
+.search-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: left;  
+    max-width: 350px;
+    width: 100%;
+}
+
+input, textarea {
+    border: none;
+    border-radius: 8px;
+    text-align: left;
+    padding: .5em;
+    background-color: var(--light-gray);
+    margin-bottom: 1.5em;
+    color: black;
+}
+
+input::placeholder, textarea::placeholder {
+    color: var(--bg-color);
+    color: black;
+    font-family: 'Instrument Serif', Georgia, serif;
+    letter-spacing: 2px;
+    font-size: 15px;
+}
+
+.rush-hour-text {
+    margin-bottom: 2em;
+}
+.rating-input {
+    width: 100px;
+}
+
+.text-area {
+    height: 200px;
+}
+
+.qoute-area {
+    height: 150px;
+}
+
+.entry-btn {
+    align-self: center;
+    margin-top: 2em;
+}

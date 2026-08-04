@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Review</title>
+    <link rel="stylesheet" href="./styles/main.css">
+    <link rel="stylesheet" href="./styles/create.css">
+</head>
+<body>
+     <!-- entire page -->
+    <form class="form-container" action="/edit-changes" method="post">
+        <h1 class="name"><a href="/" class="name">AZARIAH EVANS</a></h1>
+        <h2 class="rush-hour-text">
+            <span style="color: var(--red)">EDIT</span>
+            <span style="color: var(--green)">SELECTED</span> 
+             <span style="color: var(--yellow)">REVIEW</span>
+        </h2>
+        <input type="hidden" name="id" value="<%= entry.review_id %>" required>
+        <input type="text" name="title" placeholder="title" maxlength="150" value="<%= entry.title %>" required>
+        <input  type="text" name="author" placeholder="author" maxlength="150" value="<%= entry.author %>" required>
+        <input class="rating-input" type="number" name="rating" min="1" max="10" placeholder="#/10" value="<%= entry.rating %>" required>
+        <textarea class="text-area" name="review" placeholder="type review here" maxlength="1000" ><%= entry.review %></textarea>
+        <textarea class="qoute-area" name="qoute" placeholder="type qoute here (no qoutation marks at the ends)" maxlength="1000" required><%= entry.qoute %></textarea>
+        <button type="submit" class="entry-btn">Confirm</button>
+    </form>
+    <footer class="footer"><p>&copy; Azariah Evans. All Rights Reserved.</p></footer>
+       
+</body>
+</html>

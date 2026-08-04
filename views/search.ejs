@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results</title>
+    <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+
+    <main class="main-container">
+
+         <!-- Introduction Block -->
+        <section class="intro-container">
+            <h1 class="name"><a href="/" class="name">AZARIAH EVANS</a></h1>
+            <h2 class="rush-hour-text">
+                <span style="color: var(--red)">SEARCH</span>
+                <span style="color: var(--green)">READINGS</span>
+            </h2>
+            <p class="intro-text">
+                Have you ever sat in a moving vehicle and tried to read text on your phone and you get motion sick? 
+                Rush hour is where most of my reading sessions take place. Here are some of my book reviews! 
+            </p>
+            <p class="intro-text">
+                Sorted with my highest rated on top. Search by <span class="top-links">best</span>, or <span class="top-links">title</span>. If search field is left empty, the topmost review is the most recent.
+            </p>
+             <footer class="footer-desk"><p>&copy; Azariah Evans. All Rights Reserved.</p></footer>
+        </section>
+
+        <div class="grid-right">
+            <form action="/search" method="post" class="search-bar" >
+                <input class="text-input" type="text" name="title" placeholder="search titles">
+                <img class="svg" src="/resources/search.svg">
+            </form>
+
+            <!-- Entry container -->
+                <% allReviews.forEach(function(entry) { %>
+                    <section class="entry-container">
+                        <div class="image-desk">
+                            <img class="cover-img" src="<%= entry.source %>">
+                        </div>
+                        <div class="content-desk">
+                            <p id="title"> <%= entry.title %></p>
+                            <div class="two-elements">
+                                <p id="author"> <%= entry.author %></p>
+                                <p id="rating" style="color: var(--dark-blue)"><%= entry.rating %>/10</p>
+                            </div>
+                            <p id="text"> <%= entry.review %></p>
+                            <blockquote id="qoute">"<%= entry.qoute %>"</blockquote>
+                            <p id="log">Logged <%= entry.logged_at %></p>
+
+                            <div class="two-buttons">
+                                <form action="/edit" method="get">
+                                    <!-- Input fields to send to backend -->
+                                    <input type="hidden" name="id" value="<%= entry.review_id %>">
+                                    <button class="edit"><img src="/resources/edit.svg"></button>
+                                </form>
+                                <form action="/delete" method="post">
+                                    <input type="hidden" name="id" value="<%= entry.review_id %>">
+                                    <button class="delete" type="submit"><img src="/resources/trash.svg"></button>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="separator"></div>
+                <%  }); %>
+            </div>
+
+             <!-- Footer -->
+        <footer class="footer-mobile"><p>&copy; Azariah Evans. All Rights Reserved.</p></footer>
+    </main>
+</body>
+</html>
